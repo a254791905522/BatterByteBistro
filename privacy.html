@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy — Batter Byte Bistro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            background: #1a1008;
+            color: #d8c0b0;
+            line-height: 1.65;
+        }
+
+        .ambient {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 140, 60, 0.22) 0%, transparent 55%),
+                radial-gradient(ellipse 45% 40% at 0% 100%, rgba(80, 200, 210, 0.12) 0%, transparent 50%),
+                linear-gradient(180deg, #1a1008 0%, #141008 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .belt-stripes {
+            position: fixed;
+            inset: 0;
+            opacity: 0.04;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 24px,
+                rgba(255, 180, 80, 0.5) 24px,
+                rgba(255, 180, 80, 0.5) 26px
+            );
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shell {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 32px 24px 36px;
+            margin-bottom: 28px;
+            border-radius: 20px;
+            background: linear-gradient(155deg, rgba(48, 28, 18, 0.95), rgba(24, 14, 8, 0.98));
+            border: 1px solid rgba(255, 160, 80, 0.3);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #fff4e8;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 0.98rem;
+            color: #b09080;
+            max-width: 42ch;
+            margin: 0 auto;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 999px;
+            color: #ffb870;
+            border: 1px solid rgba(255, 160, 80, 0.4);
+            background: rgba(60, 30, 15, 0.6);
+        }
+
+        .data-panel {
+            margin-bottom: 28px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 140, 60, 0.28);
+            background: rgba(16, 10, 6, 0.92);
+        }
+
+        .data-panel header {
+            padding: 16px 20px;
+            background: rgba(80, 40, 20, 0.45);
+            border-bottom: 1px solid rgba(255, 140, 60, 0.2);
+        }
+
+        .data-panel header h2 {
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #ffb060;
+        }
+
+        .data-row {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 12px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 140, 60, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-row .label {
+            font-weight: 700;
+            color: #f0e0d0;
+        }
+
+        .data-row .value {
+            color: #9a8070;
+        }
+
+        .data-row .value strong {
+            color: #50d8e8;
+            font-weight: 700;
+        }
+
+        @media (max-width: 520px) {
+            .data-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+        }
+
+        .cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            display: grid;
+            grid-template-columns: 56px 1fr;
+            gap: 18px;
+            align-items: start;
+            padding: 22px 20px;
+            border-radius: 16px;
+            background: rgba(12, 8, 4, 0.9);
+            border: 1px solid rgba(200, 120, 60, 0.22);
+        }
+
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(80, 40, 20, 0.5);
+            border: 1px solid rgba(255, 160, 80, 0.25);
+            flex-shrink: 0;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #fff0e0;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: #9a8070;
+        }
+
+        .card p + p {
+            margin-top: 8px;
+        }
+
+        .faq-block {
+            margin-bottom: 28px;
+        }
+
+        .faq-block h2 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #50d8e8;
+            margin-bottom: 14px;
+            padding-left: 4px;
+        }
+
+        details {
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: rgba(16, 10, 6, 0.88);
+            border: 1px solid rgba(255, 140, 60, 0.18);
+            overflow: hidden;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 16px 18px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #f0e0d0;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 1.1rem;
+            color: #ffb060;
+            font-weight: 400;
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            padding: 0 18px 16px;
+            font-size: 0.9rem;
+            color: #9a8070;
+        }
+
+        .disclaimer {
+            font-size: 0.84rem;
+            color: #6a5040;
+            text-align: center;
+            line-height: 1.7;
+            padding: 0 12px;
+            margin-bottom: 28px;
+        }
+
+        .nav-home {
+            text-align: center;
+        }
+
+        .nav-home a {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1a1008;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffc880 0%, #e87830 100%);
+            border: 1px solid rgba(255, 220, 160, 0.35);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-home a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(255, 140, 60, 0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="belt-stripes" aria-hidden="true"></div>
+
+    <div class="shell">
+        <header class="hero">
+            <h1>Batter Byte Bistro</h1>
+            <p>How this conveyor puzzle handles information on your device and through the App Store.</p>
+            <span class="badge">Privacy overview</span>
+        </header>
+
+        <section class="data-panel" aria-labelledby="store-label-heading">
+            <header>
+                <h2 id="store-label-heading">App Store privacy label (summary)</h2>
+            </header>
+            <div class="data-row">
+                <div class="label">Used to track you</div>
+                <div class="value"><strong>Usage Data</strong> — may be used to track you across apps and websites owned by other companies, as described on the App Store listing.</div>
+            </div>
+            <div class="data-row">
+                <div class="label">Linked to you</div>
+                <div class="value"><strong>Usage Data</strong> — may be collected and associated with your identity for purposes shown in the store label.</div>
+            </div>
+            <div class="data-row">
+                <div class="label">Advertising</div>
+                <div class="value">The app may display advertising. Ad partners follow their own policies when ads are shown.</div>
+            </div>
+            <div class="data-row">
+                <div class="label">Age rating</div>
+                <div class="value">Rated 4+. The listing notes in-app controls and age-assurance features managed by the developer.</div>
+            </div>
+        </section>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">📱</div>
+                <div>
+                    <h3>On-device gameplay</h3>
+                    <p>Level progress, settings, and session state are typically stored locally in the app sandbox on your iPhone or iPad so you can resume production runs without signing in.</p>
+                    <p>Deleting the app or clearing its data in iOS Settings removes that local information from your device.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">📊</div>
+                <div>
+                    <h3>Usage data</h3>
+                    <p>As reflected on the App Store, usage-related data may be processed for analytics, advertising, or similar purposes. The exact categories and partners can change when the app is updated; the store’s “App Privacy” section is the primary reference Apple displays.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-icon" aria-hidden="true">🍎</div>
+                <div>
+                    <h3>Apple’s role</h3>
+                    <p>Downloads, updates, Apple ID billing, and device-level diagnostics are handled by Apple under Apple’s privacy policy. Those flows are separate from how Batter Byte Bistro stores gameplay on your device.</p>
+                </div>
+            </article>
+        </div>
+
+        <section class="faq-block">
+            <h2>Common questions</h2>
+
+            <details>
+                <summary>Do I need an account to play?</summary>
+                <p>No separate in-game account is required for core play. Features that rely on online services, if added in a future update, would be described in the App Store listing and here when applicable.</p>
+            </details>
+
+            <details>
+                <summary>How can I limit tracking or ads?</summary>
+                <p>Use iOS Settings → Privacy &amp; Security (including App Tracking Transparency where available), Screen Time, and content restrictions. Options depend on your device version and region.</p>
+            </details>
+
+            <details>
+                <summary>Is this page legal advice?</summary>
+                <p>No. This is a readable product summary. If anything here disagrees with the installed app or the App Store “App Privacy” label, rely on the store listing and on-device behavior first.</p>
+            </details>
+
+            <details>
+                <summary>Will this page change?</summary>
+                <p>Yes, when features or data practices change. Check the App Store privacy label after each major update for the latest disclosures Apple publishes.</p>
+            </details>
+        </section>
+
+        <p class="disclaimer">
+            Last updated for the App Store distribution of Batter Byte Bistro. This overview does not include personal contact details or third-party developer homepages.
+        </p>
+
+        <nav class="nav-home">
+            <a href="index.html">Back to game overview</a>
+        </nav>
+    </div>
+</body>
+
+</html>

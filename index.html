@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batter Byte Bistro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse 85% 60% at 50% -5%, rgba(255, 140, 60, 0.28) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 45% at 0% 90%, rgba(40, 160, 180, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse 45% 40% at 100% 70%, rgba(220, 90, 50, 0.15) 0%, transparent 45%),
+                linear-gradient(165deg, #1a1008 0%, #2a1810 38%, #141008 100%);
+            color: #e8d4c4;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .belt-pattern {
+            position: fixed;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 18px,
+                    rgba(255, 180, 80, 0.06) 18px,
+                    rgba(255, 180, 80, 0.06) 20px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 48px,
+                    rgba(80, 200, 210, 0.04) 48px,
+                    rgba(80, 200, 210, 0.04) 50px
+                );
+            mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, black 10%, transparent 78%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .belt-glow {
+            position: fixed;
+            width: 300px;
+            height: 120px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, transparent, rgba(255, 160, 60, 0.12), transparent);
+            top: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: belt-move 8s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes belt-move {
+            0% { transform: translateX(-60%) scaleX(0.8); opacity: 0.4; }
+            50% { opacity: 0.9; }
+            100% { transform: translateX(10%) scaleX(1.1); opacity: 0.4; }
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            background: linear-gradient(158deg, rgba(48, 28, 18, 0.96) 0%, rgba(24, 14, 8, 0.98) 100%);
+            border: 1px solid rgba(255, 160, 80, 0.32);
+            border-radius: 22px;
+            padding: 44px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow:
+                0 0 0 1px rgba(255, 200, 120, 0.08) inset,
+                0 28px 64px rgba(0, 0, 0, 0.55),
+                0 0 60px rgba(255, 120, 40, 0.08);
+        }
+
+        .icon-wrap {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #4a2818 0%, #2a1810 55%, #1a1008 100%);
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(255, 140, 60, 0.18),
+                inset 0 1px 0 rgba(255, 220, 180, 0.12);
+            border: 1px solid rgba(255, 160, 80, 0.4);
+        }
+
+        .icon-wrap svg {
+            width: 76px;
+            height: 76px;
+        }
+
+        h1 {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            color: #fff4e8;
+        }
+
+        h1 span.accent {
+            background: linear-gradient(90deg, #ffb060, #50d8e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #f0a060;
+            margin-bottom: 24px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .chip {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(80, 40, 20, 0.5);
+            color: #f0c8a0;
+            border: 1px solid rgba(255, 160, 80, 0.35);
+        }
+
+        .chip.aqua {
+            background: rgba(20, 80, 90, 0.45);
+            color: #a0e8f0;
+            border-color: rgba(80, 200, 220, 0.4);
+        }
+
+        .lead {
+            text-align: left;
+            color: #c8a890;
+            line-height: 1.75;
+            font-size: 1.04rem;
+            margin-bottom: 26px;
+        }
+
+        .lead strong {
+            color: #fff0e0;
+        }
+
+        .sectors {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .sector {
+            padding: 16px 12px;
+            border-radius: 14px;
+            background: rgba(20, 12, 8, 0.88);
+            border: 1px solid rgba(255, 140, 60, 0.22);
+            text-align: center;
+        }
+
+        .sector .emoji {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .sector h3 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #ffb870;
+            margin-bottom: 6px;
+        }
+
+        .sector p {
+            font-size: 0.78rem;
+            color: #9a7868;
+            line-height: 1.45;
+        }
+
+        .how-to {
+            text-align: left;
+            margin-bottom: 26px;
+            padding: 20px 22px;
+            border-radius: 16px;
+            background: rgba(16, 10, 6, 0.9);
+            border: 1px solid rgba(255, 140, 60, 0.22);
+        }
+
+        .how-to h2 {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #ffb060;
+            margin-bottom: 14px;
+        }
+
+        .how-to ol {
+            margin: 0;
+            padding-left: 20px;
+            color: #b09080;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .how-to li {
+            margin-bottom: 8px;
+        }
+
+        .how-to li strong {
+            color: #f0e0d0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            text-align: left;
+            margin-bottom: 26px;
+        }
+
+        .feature-card {
+            background: rgba(12, 8, 4, 0.9);
+            border: 1px solid rgba(200, 120, 60, 0.2);
+            border-radius: 14px;
+            padding: 16px;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(255, 180, 80, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .feature-card h3 {
+            font-size: 0.84rem;
+            color: #50d8e8;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 0.87rem;
+            color: #9a8070;
+            line-height: 1.55;
+        }
+
+        .cta {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 16px 36px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #1a1008;
+            text-decoration: none;
+            border-radius: 14px;
+            background: linear-gradient(180deg, #ffc880 0%, #e87830 100%);
+            box-shadow: 0 8px 28px rgba(255, 140, 40, 0.35);
+            border: 2px solid rgba(255, 220, 160, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(255, 160, 60, 0.45);
+        }
+
+        .foot {
+            margin-top: 26px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(200, 120, 60, 0.25);
+            font-size: 0.88rem;
+            color: #7a6050;
+        }
+
+        .foot a {
+            color: #f0a060;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 560px) {
+            .sectors {
+                grid-template-columns: 1fr;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 32px 22px;
+            }
+            h1 {
+                font-size: 1.65rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="belt-pattern" aria-hidden="true"></div>
+    <div class="belt-glow" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="4" y="28" width="56" height="10" rx="2" fill="#3a2010" stroke="#e87830" stroke-width="1.2"/>
+                <rect x="8" y="30" width="8" height="6" rx="1" fill="#ffb060"/>
+                <rect x="20" y="30" width="8" height="6" rx="1" fill="#50d8e8"/>
+                <rect x="32" y="30" width="8" height="6" rx="1" fill="#e05040"/>
+                <rect x="44" y="30" width="8" height="6" rx="1" fill="#f0e8c0"/>
+                <path d="M12 20 L12 28 M52 20 L52 28" stroke="#c87840" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="5" fill="#e87830" opacity="0.9"/>
+                <circle cx="52" cy="16" r="5" fill="#50c8d8" opacity="0.85"/>
+                <path d="M28 14 L36 14 L36 22 L28 22 Z" fill="#fff8e0" stroke="#ffb060" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <h1>Batter Byte <span class="accent">Bistro</span></h1>
+        <p class="tagline">Conveyor · strategize · deliver</p>
+
+        <div class="chips">
+            <span class="chip">Free</span>
+            <span class="chip">iOS 15+</span>
+            <span class="chip">Puzzle</span>
+            <span class="chip aqua">iPhone &amp; iPad</span>
+        </div>
+
+        <p class="lead">
+            <strong>Master the assembly line.</strong> Batter Byte Bistro is a strategic conveyor puzzle where you orchestrate automated kitchens, industrial bakeries, and aquatic sorting lines—not by matching tiles, but by engineering flawless production flow. Robotic arms, multi-directional belts, and strict quotas turn every stage into a logistics challenge.
+        </p>
+
+        <div class="sectors">
+            <div class="sector">
+                <div class="emoji" aria-hidden="true">🍕</div>
+                <h3>Pizzeria</h3>
+                <p>Automated arms and belts assemble orders under the clock.</p>
+            </div>
+            <div class="sector">
+                <div class="emoji" aria-hidden="true">🥐</div>
+                <h3>Bakery</h3>
+                <p>Mixers, dough, and confections demand precise timing.</p>
+            </div>
+            <div class="sector">
+                <div class="emoji" aria-hidden="true">🐚</div>
+                <h3>Marine lab</h3>
+                <p>Sort corals, seahorses, and pearls on specialized lines.</p>
+            </div>
+        </div>
+
+        <section class="how-to">
+            <h2>How to play</h2>
+            <ol>
+                <li><strong>Read the line</strong> — Study conveyor paths, machinery, and incoming ingredients.</li>
+                <li><strong>Route resources</strong> — Direct items through belts and arms to hit each order quota.</li>
+                <li><strong>Beat the limits</strong> — Finish stages within move caps and time windows.</li>
+                <li><strong>Deploy overrides</strong> — Use power-ups to shuffle the line, clear bottlenecks, or buy extra time.</li>
+            </ol>
+        </section>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Dynamic logistics</h3>
+                <p>Control multi-directional belts and automated machinery in real time.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Evolving sectors</h3>
+                <p>Progress from culinary kitchens to marine curation facilities.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Quota pressure</h3>
+                <p>Balance limited moves and ticking clocks against complex orders.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Spatial strategy</h3>
+                <p>Placement and timing matter more than raw speed alone.</p>
+            </div>
+            <div class="feature-card">
+                <h3>System overrides</h3>
+                <p>Power-ups help you recover when the line jams or time runs thin.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Pure efficiency</h3>
+                <p>Win by optimizing the pipeline—not by luck or random matches.</p>
+            </div>
+        </div>
+
+        <a href="https://apps.apple.com/us/app/batter-byte-bistro/id6769809312?uo=4" class="cta" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+
+        <div class="foot">
+            <a href="privacy.html">Privacy overview</a>
+        </div>
+    </div>
+</body>
+
+</html>
